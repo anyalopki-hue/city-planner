@@ -31,6 +31,8 @@
   const place = () => { const b = nav?.querySelector<HTMLElement>("[aria-current]"); if (b) knob = { x: b.offsetLeft, w: b.offsetWidth }; };
   $effect(() => { void store.screen; void width; place(); }); $effect(() => { void document.fonts?.ready.then(place); });
   $effect(() => { const r = document.documentElement; r.classList.toggle("dark", store.dark); r.classList.toggle("calm", calm()); document.querySelector('meta[name="theme-color"]')?.setAttribute("content", store.dark ? "#141516" : "#f3f1ed"); });
+  // The welcome page is long. The planner, and a change between the example and your own, starts at the top.
+  let opened = store.prefs.mode; $effect(() => { const m = store.prefs.mode; if (m !== opened) { opened = m; scrollTo(0, 0); } });
   $effect(() => { if (store.trouble) { store.say(store.trouble, false, true); store.trouble = ""; } });
 
   // Reminders while the app is open. Each one shows once.
