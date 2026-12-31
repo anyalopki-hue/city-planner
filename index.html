@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>City Planner</title>
+    <meta name="description" content="Every day is a window that lights up when its habits are done." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual" />
+    <meta name="theme-color" content="#f3f1ed" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="City Planner" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <script>
+      // Theme before the first paint, so a dark planner never flashes white.
+      try {
+        const p = JSON.parse(localStorage.getItem("city-planner/prefs") || "{}"), dark = p.theme === "dark" || (p.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark); if (dark) document.querySelector("meta[name=theme-color]").content = "#141516";
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-DSMRPR5R.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CGIQAK_d.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
