@@ -1,0 +1,8 @@
+node_modules
+dist
+.cloudflare
+.env*
+.dev.vars*
+test-results
+playwright-report
+reports

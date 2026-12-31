@@ -1,0 +1,64 @@
+/* Type: the system face (San Francisco on Apple devices), Inter elsewhere. Sizes: 13, 15, 17, 22, 34 and one large figure per screen. Space comes in steps of 4. */
+@property --ground { syntax: "<color>"; inherits: true; initial-value: #f3f1ed; } @property --raise { syntax: "<color>"; inherits: true; initial-value: #fcfbf9; } @property --text { syntax: "<color>"; inherits: true; initial-value: #1d1c1a; } @property --text2 { syntax: "<color>"; inherits: true; initial-value: #66625b; }
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Inter Variable", system-ui, sans-serif; color-scheme: light;
+  --ground: #f3f1ed; --raise: #fcfbf9; --fill: rgb(70 62 50 / .085); --line: rgb(60 54 46 / .14); --text: #1d1c1a; --text2: #66625b; --late: #a8351a; --good: #3f6b4f;
+  /* One accent. It always means light: something is done, or it is today. */
+  --accent: #e9a548; --accent-ink: #85520d; --on-accent: #2b1b05; --off: #c9c5bd;
+  --spring: cubic-bezier(.3, 1.2, .4, 1); --settle: cubic-bezier(.2, .9, .25, 1); --m: 20px; --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+}
+:root.dark { color-scheme: dark; --ground: #141516; --raise: #202223; --fill: rgb(255 252 245 / .1); --line: rgb(255 252 245 / .13); --text: #f3f1ee; --text2: #aaa7a1; --late: #f2926f; --good: #93c2a4; --accent: #efb064; --accent-ink: #f2b97a; --off: #3c3e40; }
+@supports (transition-timing-function: linear(0, 1)) { :root { --spring: linear(0, 0.054, 0.183, 0.349, 0.521, 0.68, 0.815, 0.92, 0.985, 1.018, 1.032, 1.035, 1.032, 1.026, 1.019, 1.012, 1.007, 1.003, 1); --settle: linear(0, 0.054, 0.174, 0.319, 0.463, 0.592, 0.701, 0.788, 0.855, 0.905, 0.941, 0.966, 0.983, 0.994, 1); } }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--ground); transition: --ground .5s, --raise .5s, --text .3s, --text2 .3s; }
+body { font: 400 17px/1.4 var(--font); letter-spacing: -.011em; color: var(--text); background: var(--ground); overflow-x: clip; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; font-optical-sizing: auto; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; } button { border: 0; background: none; cursor: pointer; padding: 0; touch-action: manipulation; text-align: inherit; } button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+h1 { font-size: 34px; line-height: 1.08; font-weight: 700; letter-spacing: -.026em; } h2 { font-size: 22px; line-height: 1.2; font-weight: 680; letter-spacing: -.02em; } h3 { font-size: 15px; line-height: 1.3; font-weight: 600; color: var(--text2); letter-spacing: -.006em; }
+small, .small { font-size: 13px; line-height: 1.35; letter-spacing: 0; } .dim { color: var(--text2); } .late { color: var(--late); } .good { color: var(--good); } .mid { font-size: 15px; line-height: 1.4; }
+.figure { font-size: 48px; line-height: 1; font-weight: 640; letter-spacing: -.036em; } .num { font-variant-numeric: tabular-nums; } ul, ol { list-style: none; padding: 0; }
+
+/* Page: one picture, one column of content on plain ground. */
+.scene { position: absolute; z-index: 0; inset: 0 0 auto; height: var(--stage, 0px); overflow: hidden; background: linear-gradient(#aab4b9, #dcdcd8); } .touch { position: absolute; z-index: 1; inset: 0 0 auto; height: var(--stage, 0px); touch-action: pan-y; cursor: grab; } .touch:active { cursor: grabbing; }
+.top { position: absolute; z-index: 5; top: calc(var(--safe-t) + 14px); left: var(--m); right: var(--m); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; } .top > * { pointer-events: auto; } .top .words { color: var(--sky-ink, var(--text)); transition: color .6s; } .top .words p { font-size: 17px; font-weight: 500; opacity: .86; }
+.page { position: relative; z-index: 2; margin-top: var(--stage, 0px); padding: 20px var(--m) calc(112px + var(--safe-b)); background: var(--ground); display: grid; gap: 32px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+/* With the moving picture behind the page the words get a little more contrast, a soft edge in the colour of the ground, and controls that do not let the picture through. */
+.page { transition: background-color .7s; } .backed .page { --text2: #47433d; --accent-ink: #5c3703; --late: #84230d; --good: #2a5239; --fill: #dedad2; --line: rgb(60 54 46 / .2); background: none; text-shadow: 0 0 5px rgb(243 241 237 / .85), 0 0 14px rgb(243 241 237 / .7); } :root.dark .backed .page { --text2: #d2cfc8; --accent-ink: #ffd09c; --late: #ffb79c; --good: #a8d6b8; --fill: #35373a; --line: rgb(255 252 245 / .16); text-shadow: 0 0 5px rgb(20 21 22 / .8), 0 0 14px rgb(20 21 22 / .65); }
+.backed .page :is(.group, .btn, .seg, input, .glass, .slab) { text-shadow: none; }
+/* Dense things, such as a month, get a matte surface of their own, so a lit window never looks like a day. */
+.app.backed .slab { background: var(--raise); border-radius: 18px; padding: 10px 14px; } .app.backed .week.slab { margin: 0; padding: 4px; } .app.backed .area.slab { margin-inline: -10px; padding: 10px; }
+.page > .top { top: calc(var(--safe-t) + 14px - var(--stage, 0px)); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; } section { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-content: start; }
+
+/* A matte surface with rows. Never placed inside another one. */
+.group { background: var(--raise); border-radius: 18px; overflow: clip; } .row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 10px 16px; position: relative; } .row + .row::before, li + li > .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: .5px; background: var(--line); } .row .grow { flex: 1; } .row b { font-weight: 550; } button.row { transition: background .2s; } button.row:active { background: var(--fill); } @media (hover: hover) { button.row:hover { background: color-mix(in srgb, var(--fill) 45%, transparent); } }
+.cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.btn { min-height: 44px; padding: 0 18px; border-radius: 14px; font-weight: 550; font-size: 16px; background: var(--fill); display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; transition: transform .5s var(--spring), background .2s; } .btn:active:not(:disabled) { transform: scale(.965); transition-duration: .12s; } .btn.main { background: var(--text); color: var(--ground); } .btn.wide { width: 100%; min-height: 50px; } .btn[aria-pressed="true"] { background: var(--text); color: var(--ground); } .btn.warn { color: var(--late); }
+.link { min-height: 44px; min-width: 44px; text-align: right; font-size: 16px; font-weight: 500; color: var(--accent-ink); } .icon { width: 44px; height: 44px; border-radius: 14px; display: inline-grid; place-items: center; flex: none; transition: transform .5s var(--spring); } .icon:active:not(:disabled) { transform: scale(.88); transition-duration: .1s; }
+.tools { display: flex; flex: none; align-items: center; gap: 4px; }
+input, select, textarea { border: 0; outline: none; width: 100%; border-radius: 12px; background: var(--fill); font-size: 17px; } input, select { height: 48px; padding: 0 14px; } textarea { padding: 12px 14px; min-height: 120px; resize: vertical; line-height: 1.45; } input::placeholder, textarea::placeholder { color: var(--text2); opacity: 1; } input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; } input:focus, select:focus, textarea:focus { box-shadow: inset 0 0 0 2px var(--accent-ink); } input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; text-align: left; } input::-webkit-date-and-time-value { text-align: left; }
+.bare { background: none; border-radius: 6px; padding: 0; height: 44px; } .bare:focus { box-shadow: 0 1.5px 0 var(--accent-ink); }
+label.field { display: grid; gap: 6px; font-size: 13px; color: var(--text2); } label.field > * { color: var(--text); font-size: 17px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .err { color: var(--late); font-size: 15px; font-weight: 500; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; } .bar { height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width .8s var(--settle); }
+
+/* Glass belongs to the controls that float over the city. In 3D the canvas draws it, with a bent rim and moving light. */
+.glass { background: color-mix(in srgb, var(--raise) 62%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .4), inset 0 1px 0 rgb(255 255 255 / .35), 0 10px 30px -12px rgb(10 12 16 / .4); } .liquid .glass:not(.dry, .own) { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 28px -14px rgb(10 12 16 / .5); } .glass.dry { background: var(--fill); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+:root.dark .glass:not(.dry) { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .16), inset 0 1px 0 rgb(255 255 255 / .12), 0 10px 30px -12px rgb(0 0 0 / .7); }
+.pin { position: absolute; z-index: 3; left: 0; top: 0; visibility: hidden; pointer-events: none; } .tag { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 9px; background: color-mix(in srgb, var(--raise) 94%, transparent); color: var(--text); font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+
+@media (min-width: 1000px) {
+  :root { --m: 40px; --panel: clamp(440px, 40vw, 640px); } h1 { font-size: 44px; } .figure { font-size: 60px; } body { font-size: 16px; }
+  .scene, .touch { position: fixed; inset: 0 var(--panel) 0 0; height: auto; } .page { margin: 0 0 0 calc(100vw - var(--panel)); width: auto; min-height: 100dvh; padding: 32px var(--m) 72px; gap: 36px; }
+  .page > .top { position: static; pointer-events: auto; } .top .words { color: var(--text); } .top .words p { opacity: 1; color: var(--text2); }
+  .app[data-screen="Calendar"] { --panel: min(66vw, 1180px); }
+  .app[data-screen="Year"] .scene, .app[data-screen="Year"] .touch { position: absolute; inset: 0 0 auto; height: var(--stage); } .app[data-screen="Year"] .page { margin: var(--stage) auto 0; max-width: 1240px; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
+:root.calm, :root.calm *, :root.calm ::before, :root.calm ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+@media (max-width: 360px) { h1 { font-size: 29px; } }
+
+/* Numbers that opened under a row, and things that answer to a long press. */
+.more { padding: 0 16px 10px 54px; display: grid; animation: open .4s var(--settle); } .more .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .more .link { flex: none; font-size: 15px; } @keyframes open { from { opacity: 0; transform: translateY(-8px); } }
+.holds { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; transition: transform .3s var(--settle); } .held { transform: scale(.985); transition: transform .45s ease-out .1s; }
+.hint { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 1.35; color: var(--text2); } .hint .link { flex: none; font-size: 15px; }

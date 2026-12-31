@@ -1,0 +1,28 @@
+{
+  "name": "city-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test:unit": "vitest run",
+    "preview": "vite preview --port 5200",
+    "bake": "node scripts/bake/bake.ts",
+    "test:e2e": "node tests/e2e/planner.cjs && node tests/e2e/offline.cjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "svelte": "^5.64.0",
+    "svelte-check": "^4.8.2",
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
